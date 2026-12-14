@@ -66,7 +66,16 @@ for ax,h in zip(aa,[8,17]):
   ax.add_patch(FancyArrowPatch((X[a],Y[a]),(X[b],Y[b]),connectionstyle='arc3,rad=.22',arrowstyle='-|>',mutation_scale=13,lw=c/40,color=gold if c==r[0][-2] else teal,shrinkA=0,shrinkB=0))
  ax.set_title(f'{h:02}:00    /    {sum(t[4] for t in r)/total:.2%} of interstation trips')
  ax.legend(handles=[Line2D([],[],color=teal,lw=n/40,label=f'{n} rides') for n in (40,120)]+[Line2D([],[],color=gold,label='Highest count')],loc='lower right',fontsize=10,facecolor='white',frameon=True)
-save('od')
+fig.savefig('outputs/figures/od.png',dpi=230,bbox_inches='tight',pad_inches=.13)
+# Keep a fixed locator on both maps, even when no top-20 trip touches this station.
+fig.set_size_inches(10,5)
+k=ids['6492.08']
+for ax,h in zip(aa,[8,17]):
+ ax.set_title(f'{h:02}:00',fontsize=18)
+ ax.scatter(X[k],Y[k],s=210,facecolors='none',edgecolors=ink,linewidths=2,zorder=5)
+ ax.annotate('9 Ave & W 33 St',(X[k],Y[k]),(-74.037,40.778),fontsize=12,weight='bold',
+             arrowprops=dict(arrowstyle='-',color=ink,shrinkB=8),zorder=6)
+save('od_focus')
 fig,axes=p.subplots(2,2,figsize=(12,6),layout='constrained')
 for w,ax in enumerate(axes[0]):
  for j,(c,l) in enumerate([(ink,'Member'),('#aa4685','Casual')]):
