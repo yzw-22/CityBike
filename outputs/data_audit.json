@@ -1,0 +1,158 @@
+{
+  "bytes": 972151133,
+  "files": {
+    "202609-citibike-tripdata/202609-citibike-tripdata_1.csv": 1000000,
+    "202609-citibike-tripdata/202609-citibike-tripdata_5.csv": 982855,
+    "202609-citibike-tripdata/202609-citibike-tripdata_3.csv": 1000000,
+    "202609-citibike-tripdata/202609-citibike-tripdata_2.csv": 1000000,
+    "202609-citibike-tripdata/202609-citibike-tripdata_4.csv": 1000000
+  },
+  "missing": {
+    "ride_id": 0,
+    "rideable_type": 0,
+    "started_at": 0,
+    "ended_at": 0,
+    "start_station_name": 2917,
+    "start_station_id": 2917,
+    "end_station_name": 13455,
+    "end_station_id": 14576,
+    "start_lat": 2917,
+    "start_lng": 2917,
+    "end_lat": 14554,
+    "end_lng": 14554,
+    "member_casual": 0
+  },
+  "raw": 4982855,
+  "range": [
+    "2026-08-31 00:50:32.105000",
+    "2026-09-30 23:58:16.821000",
+    "2026-09-01 00:00:02.419000",
+    "2026-09-30 23:59:59.555000"
+  ],
+  "duplicates": 0,
+  "s is null or e is null": 0,
+  "not sep(s)": 549,
+  "m<0": 0,
+  "m=0": 0,
+  "m>1440": 1070,
+  "not valid(x,y)": 2917,
+  "not valid(u,v)": 14554,
+  "s::date<>e::date": 24290,
+  "not sep(e)": 0,
+  "alias_pairs": 66,
+  "recoded_events": 68106,
+  "kept": 4982306,
+  "origins": 4979389,
+  "destinations": 4967779,
+  "paired": 4965191,
+  "loops": 101495,
+  "days": [
+    [
+      1,
+      4,
+      614976
+    ],
+    [
+      2,
+      5,
+      864551
+    ],
+    [
+      3,
+      5,
+      935406
+    ],
+    [
+      4,
+      4,
+      770916
+    ],
+    [
+      5,
+      4,
+      770333
+    ],
+    [
+      6,
+      4,
+      624333
+    ],
+    [
+      7,
+      4,
+      401791
+    ]
+  ],
+  "types": [
+    [
+      "casual",
+      "classic_bike",
+      0,
+      149963,
+      14.528883333333333
+    ],
+    [
+      "casual",
+      "classic_bike",
+      1,
+      65692,
+      16.868575
+    ],
+    [
+      "casual",
+      "electric_bike",
+      0,
+      520544,
+      11.680408333333332
+    ],
+    [
+      "casual",
+      "electric_bike",
+      1,
+      198888,
+      13.335033333333332
+    ],
+    [
+      "member",
+      "classic_bike",
+      0,
+      943159,
+      8.014433333333333
+    ],
+    [
+      "member",
+      "classic_bike",
+      1,
+      205075,
+      8.314916666666667
+    ],
+    [
+      "member",
+      "electric_bike",
+      0,
+      2342516,
+      9.148641666666666
+    ],
+    [
+      "member",
+      "electric_bike",
+      1,
+      556469,
+      9.392750000000001
+    ]
+  ],
+  "stations": 2435,
+  "multiple_names": 1,
+  "wide_span_deg_0.01": 0,
+  "NJ_codes": 362,
+  "bbox": [
+    -74.0836394,
+    -73.83226,
+    40.61124,
+    40.91239
+  ],
+  "events": [
+    4979389,
+    4968279
+  ]
+}

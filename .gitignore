@@ -1,0 +1,13 @@
+202609*/
+*.csv
+*.zip
+HW.pdf
+.venv/
+.DS_Store
+__pycache__/
+*.aux
+*.log
+*.out
+*.duckdb*
+
+.build/
