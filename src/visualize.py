@@ -5,6 +5,7 @@ import matplotlib.pyplot as p
 from matplotlib.collections import PolyCollection
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.lines import Line2D
+from matplotlib.font_manager import FontProperties
 ink='#132e45'; teal='#007e78'; gold='#bd610c'; red='#df483e'; blue='#2362be'
 land='#f4f4ed';sea='#d6e6ec'
 p.rcParams.update({'font.size':12,'axes.titleweight':'bold','text.color':ink,'axes.labelcolor':ink,'xtick.color':ink,'ytick.color':ink,'axes.spines.top':False,'axes.spines.right':False,'axes.spines.left':False,'axes.spines.bottom':False,'xtick.major.size':0,'ytick.major.size':0,'axes.axisbelow':True,'legend.frameon':False})
@@ -59,14 +60,18 @@ key(6,True);save('tide')
 fig,axes=p.subplots(2,2,figsize=(12,6),layout='constrained')
 for w,ax in enumerate(axes[0]):
  for j,(c,l) in enumerate([(ink,'Member'),('#aa4685','Casual')]):
-  ax.plot(U[w,:,j]/U[w,:,j].sum()*100,color=c,label=l,lw=2.5)
- ax.set(xticks=range(0,24,3),ylim=(0,11),ylabel='Within group (%)',title=['Weekday departures by hour','Weekend departures by hour'][w])
+  ax.plot(U[w,:,j]/days[w],color=c,label=l,lw=2.5)
+ ax.set(xticks=range(0,24,3),ylabel='Trips per day',title=['Weekday departures by hour','Weekend departures by hour'][w])
  ax.grid(axis='y',alpha=.25);ax.legend(loc='upper left',fontsize=10)
 ax,b=axes[1]
 for g,c in zip(['member','casual'],[ink,'#aa4685']):
- z=np.cumsum([n for k,m,n in D['cdf'] if k==g])
- ax.plot(range(61),np.r_[0,z[:60]]/z[-1]*100,c=c,lw=2.5,label=g.title())
-ax.set(title='Share completed within t minutes',xlabel='Minutes',ylabel='Cumulative (%)');ax.legend(loc='lower right');ax.grid(alpha=.25)
+ counts=np.zeros(61)
+ for k,m,n in D['cdf']:
+  if k==g and m<=60: counts[int(m)]=n
+ z=np.cumsum(counts)
+ total=sum(r[3] for r in D['types'] if r[0]==g)
+ ax.plot(range(61),z/total*100,c=c,lw=2.5,label=g.title())
+ax.set(title='Trips completed within t minutes',xlabel='Minutes',ylabel='Cumulative share (%)',xlim=(0,60),ylim=(0,100));ax.legend(loc='lower right');ax.grid(alpha=.25)
 for j,(bike,c) in enumerate(zip(['classic_bike','electric_bike'],['#99b7c9','#415f77'])):
  vals=[sum(n for k,t,w,n,_ in D['types'] if k==g and t==bike)/1e6 for g in ['member','casual']]
  b.bar(np.arange(2)+j*.32,vals,.31,color=c,label=bike.split('_')[0].title())
@@ -82,17 +87,20 @@ b.set(yticks=[.16,1.16],yticklabels=['Weekday','Weekend'],xlabel='Starts / day (
 save('overview')
 fig,axes=p.subplots(1,2,figsize=(11,3.2),sharex=True,layout='constrained')
 k=ids['6492.08']
+cjk=FontProperties(family='Hiragino Sans GB')
 for ax,h in zip(axes,[8,17]):
  vals=[E[0,h,k,1],-E[0,h,k,0],N[h,k]]
  ax.barh([2,1,0],vals,color=[red,blue,ink],height=.55)
- ax.set(yticks=[2,1,0],yticklabels=['End time  →  In','Start time  →  −Out','In − Out  →  Net'],title=f'{h:02}:00–{h:02}:59')
+ ax.set(yticks=[2,1,0],yticklabels=['还车（到达）','借车（出发）','净流量'],title=f'{h:02}:00–{h:02}:59')
+ if h==8:
+  for label in ax.get_yticklabels(): label.set_fontproperties(cjk)
  ax.axvline(0,color=ink,lw=1)
  for y,v in zip([2,1,0],vals):
   ax.annotate(f'{v:+.1f}',(v,y),xytext=(5 if v>=0 else -5,0),textcoords='offset points',ha='left' if v>=0 else 'right',va='center',fontsize=10)
 axes[0].set_xlim(-160,160)
 axes[1].set_yticklabels([])
 axes[1].tick_params(left=False)
-axes[0].set_xlabel('Events per weekday')
-axes[1].set_xlabel('Events per weekday')
-fig.suptitle('9 Ave & W 33 St  /  weekday net flow reverses between peaks',fontweight='bold')
+axes[0].set_xlabel('工作日均事件数',fontproperties=cjk)
+axes[1].set_xlabel('工作日均事件数',fontproperties=cjk)
+fig.suptitle('9 Ave & W 33 St 工作日早晚高峰净流量',fontproperties=cjk,fontweight='bold')
 save('method')

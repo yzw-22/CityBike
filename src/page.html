@@ -18,9 +18,9 @@ body{max-width:1050px;margin:auto;padding:3vw;font:17px/1.7 system-ui;color:#132
 <h2>02　同一个路口，早上还车多，傍晚借车多</h2>
 <img src="outputs/figures/tide.png" alt="工作日净流量地图">
 9 Ave &amp; W 33 St 的日均净流量由 +61.1 转为 −85.4。红色净流入，蓝色净流出。站点调度未计入。
-<h2>03　会员的工作日早峰更突出</h2>
-<img src="outputs/figures/users.png" alt="组内时段占比、时长累计分布和车型">
-工作日 8 时占会员出发的 8.09%，占非会员的 4.42%。会员类别无法确定出行目的。
+<h2>03　会员与散客的行程特征呈现差异</h2>
+<img src="outputs/figures/users.png" alt="用户组的24小时出发曲线、时长累计分布和车型出发量">
+图中对比两组的 24 小时出发曲线、骑行时长与车型出发量。
 <p><small>来源　<a href="https://citibikenyc.com/system-data">Citi Bike System Data</a> · <a href="https://data.cityofnewyork.us/d/gthc-hcne">NYC DCP Borough Boundaries</a> · 仅含给定分片，9 月末跨月出发可能缺报。ChatGPT / Codex 辅助分析、设计与制作。</small></p>
 <script>
 const D=@PULSE, coast=@COAST, $=s=>document.getElementById(s),ctx=$('map').getContext('2d'),S=new Map(D.stations.map(r=>[r[0],r])),events=Array.from({length:48},()=>new Map())
