@@ -8,20 +8,17 @@ body{max-width:1050px;margin:auto;padding:3vw;font:17px/1.7 system-ui;color:#132
 <div><output id="hour"></output>　<button id="play">播放</button><br>
 <input type="range" aria-label="小时" min="0" max="23" value="8" id="time"><br>
 <select id="day"><option>工作日</option><option>周末</option></select>
-<select id="metric"><option>借还总量</option><option>借车</option><option>还车</option><option>净流量</option><option>OD 前 20</option></select>
+<select id="metric"><option>借还总量</option><option>借车</option><option>还车</option><option>净流量</option></select>
 <select id="area"><option>曼哈顿及邻区</option><option>全域</option></select>
 <p id="legend"></p><div id="info"></div><div id="list"></div>
-<small>悬停站点查看日均借还量。底图仅绘纽约市陆地，市界外留空。OD 按出发小时统计，切换时自动显示全域。</small></div></section>
+<small>悬停站点查看日均借还量。底图仅绘纽约市陆地，市界外留空。</small></div></section>
 <h2>01　工作日有两个高峰，周末高点延至午后</h2>
 <img src="outputs/figures/clock.png" alt="星期小时热力图与日均出发曲线">
 周一至周五共 22 天，周末 8 天。每行按当月对应星期的天数平均，k 表示千次。
 <h2>02　同一个路口，早上还车多，傍晚借车多</h2>
 <img src="outputs/figures/tide.png" alt="工作日净流量地图">
 9 Ave &amp; W 33 St 的日均净流量由 +61.1 转为 −85.4。红色净流入，蓝色净流出。站点调度未计入。
-<h2>03　最繁忙的站间联系能代表多少行程？</h2>
-<img src="outputs/figures/od.png" alt="工作日前20条有向联系">
-两个时段各取异站骑行次数最高的 20 对，橙色标出第一名。箭头只连接起终点，无法推断实际路线。
-<h2>04　会员的工作日早峰更突出</h2>
+<h2>03　会员的工作日早峰更突出</h2>
 <img src="outputs/figures/users.png" alt="组内时段占比、时长累计分布和车型">
 工作日 8 时占会员出发的 8.09%，占非会员的 4.42%。会员类别无法确定出行目的。
 <p><small>来源　<a href="https://citibikenyc.com/system-data">Citi Bike System Data</a> · <a href="https://data.cityofnewyork.us/d/gthc-hcne">NYC DCP Borough Boundaries</a> · 仅含给定分片，9 月末跨月出发可能缺报。ChatGPT / Codex 辅助分析、设计与制作。</small></p>
@@ -40,36 +37,19 @@ function draw(){
  for(let [i,[o,a]] of events[w*24+h]){
  let [,name,x,y]=S.get(i),v=[o+a,o,a,a-o][m]/n
  pts.push([px(x),py(y),name,o/n,a/n])
- if(m!=4)dot(px(x),py(y),2*Math.sqrt(Math.abs(v)),m==3?(v>0?'#df483ebd':'#2362bebd'):'#007e78aa')
+ dot(px(x),py(y),2*Math.sqrt(Math.abs(v)),m==3?(v>0?'#df483ebd':'#2362bebd'):'#007e78aa')
  }
  $('info').textContent='移动鼠标查看站点'
  $('legend').textContent='圆面积表示该小时日均次数。'+(m==3?'红色净流入，蓝色净流出，面积取绝对值。':'')
  ctx.fillStyle='#132e45';ctx.font='24px sans-serif';ctx.fillRect(28,1060,scale/111,5);ctx.fillText('1 km',28,1048)
- if(m!=4){dot(49,48,20,'#007e78');ctx.fillStyle='#132e45';ctx.fillText('100',80,56);return}
- let links=D.od.filter(r=>r[0]==w&&r[1]==h),total=links[0][5]
- $('legend').textContent='前 20 对占该时段异站行程的 '+(100*links.reduce((s,r)=>s+r[4],0)/total).toFixed(2)+'%。线宽对应累计次数，橙色为第一名。'
- $('info').textContent='按箭头方向读起终点，悬停下表可定位。'
- function arc(i,j,c,color){
- let [,,x,y]=S.get(i),[,,u,v]=S.get(j);x=px(x);y=py(y);u=px(u);v=py(v)
- let a=(x+u)/2+(v-y)*.28,b=(y+v)/2-(u-x)*.28
- ctx.strokeStyle=ctx.fillStyle=color;ctx.lineWidth=c/18
- ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(a,b,u,v);ctx.stroke()
- ctx.save();ctx.translate(u,v);ctx.rotate(Math.atan2(v-b,u-a));ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-13,7);ctx.lineTo(-13,-7);ctx.fill();ctx.restore()
- }
- links.forEach(([,,i,j,c],k)=>{
- arc(i,j,c,k?'#007e78':'#bd610c')
- let row=document.createElement('div');row.textContent=c+'　'+S.get(i)[1]+' → '+S.get(j)[1];$('list').append(row)
- let snapshot
- row.onmouseenter=()=>{snapshot=ctx.getImageData(0,0,1100,1100);arc(i,j,c,'#df483e')}
- row.onmouseleave=()=>{if(snapshot)ctx.putImageData(snapshot,0,0)}
- })
+ dot(49,48,20,'#007e78');ctx.fillStyle='#132e45';ctx.fillText('100',80,56)
 }
 $('map').onmousemove=e=>{
  let f=1100/e.target.clientWidth,dist=18,found
  for(let r of pts){let d=Math.hypot(e.offsetX*f-r[0],e.offsetY*f-r[1]);if(d<dist){found=r;dist=d}}
  if(found){let [,,name,o,a]=found;$('info').textContent=name+'　借 '+o.toFixed(1)+'　还 '+a.toFixed(1)+'　净流量 '+(a-o).toFixed(1)}
 }
-for(let id of ['time','day','metric','area'])$(id).oninput=()=>{if(id=='metric'&&$('metric').selectedIndex==4)$('area').selectedIndex=1;draw()}
+for(let id of ['time','day','metric','area'])$(id).oninput=draw
 $('play').onclick=()=>{if(timer){clearInterval(timer);timer=null}else timer=setInterval(()=>{$('time').value=(+$('time').value+1)%24;draw()},1000);$('play').textContent=timer?'暂停':'播放'}
 draw()
 </script></html>
