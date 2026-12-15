@@ -80,8 +80,19 @@ for j,g in enumerate(['Member','Casual']):
  b.bar_label(bars,fmt='%.1f',padding=4)
 b.set(yticks=[.16,1.16],yticklabels=['Weekday','Weekend'],xlabel='Starts / day (k)',xlim=(0,180),title='Daily volume by rider type');b.legend(loc='upper right')
 save('overview')
-fig,ax=p.subplots(figsize=(10,2.4),layout='constrained')
-ax.barh([2,1,0],[E[0,8,ids['6492.08'],1],-E[0,8,ids['6492.08'],0],N[8,ids['6492.08']]],color=[red,blue,ink],height=.52)
-ax.set(yticks=[2,1,0],yticklabels=['End time   →   In','Start time   →   −Out','In − Out   →   Net'],title='9 Ave & W 33 St    /    08:00–08:59    /    events per weekday',xlim=(-65,125))
-ax.axvline(0,color=ink,lw=1);ax.bar_label(ax.containers[0],fmt='%+.1f',padding=4)
+fig,axes=p.subplots(1,2,figsize=(11,3.2),sharex=True,layout='constrained')
+k=ids['6492.08']
+for ax,h in zip(axes,[8,17]):
+ vals=[E[0,h,k,1],-E[0,h,k,0],N[h,k]]
+ ax.barh([2,1,0],vals,color=[red,blue,ink],height=.55)
+ ax.set(yticks=[2,1,0],yticklabels=['End time  →  In','Start time  →  −Out','In − Out  →  Net'],title=f'{h:02}:00–{h:02}:59')
+ ax.axvline(0,color=ink,lw=1)
+ for y,v in zip([2,1,0],vals):
+  ax.annotate(f'{v:+.1f}',(v,y),xytext=(5 if v>=0 else -5,0),textcoords='offset points',ha='left' if v>=0 else 'right',va='center',fontsize=10)
+axes[0].set_xlim(-160,160)
+axes[1].set_yticklabels([])
+axes[1].tick_params(left=False)
+axes[0].set_xlabel('Events per weekday')
+axes[1].set_xlabel('Events per weekday')
+fig.suptitle('9 Ave & W 33 St  /  weekday net flow reverses between peaks',fontweight='bold')
 save('method')

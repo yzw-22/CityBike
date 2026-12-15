@@ -11,3 +11,5 @@ __pycache__/
 *.duckdb*
 
 .build/
+src/deck.mjs
+src/font.py
